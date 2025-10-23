@@ -1,0 +1,33 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  password  String
+  role      String   @default("user") // "user" or "admin"
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Hadith {
+  id          String   @id @default(cuid())
+  arabic      String
+  translation String
+  narrator    String
+  source      String
+  category    String?
+  dayOfYear   Int      @unique // 1-366 untuk mapping ke hari dalam setahun
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
